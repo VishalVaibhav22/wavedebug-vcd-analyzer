@@ -23,6 +23,7 @@ FetchContent_MakeAvailable(googletest)
 
 add_library(wavedebug STATIC
     src/waveform.cpp
+    src/vcd_parser.cpp
 )
 target_include_directories(wavedebug PUBLIC include)
 
@@ -35,6 +36,7 @@ enable_testing()
 
 add_executable(wavedebug_tests
     tests/test_setup.cpp
+    tests/test_header.cpp
 )
 target_link_libraries(wavedebug_tests PRIVATE wavedebug GTest::gtest_main)
 target_compile_definitions(wavedebug_tests PRIVATE SOURCE_DIR="${PROJECT_SOURCE_DIR}")
