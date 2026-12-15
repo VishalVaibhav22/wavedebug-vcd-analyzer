@@ -32,6 +32,11 @@ add_executable(wavedebug_cli
 )
 target_link_libraries(wavedebug_cli PRIVATE wavedebug)
 
+add_executable(wavedebug_bench
+    bench/bench.cpp
+)
+target_link_libraries(wavedebug_bench PRIVATE wavedebug)
+
 enable_testing()
 
 add_executable(wavedebug_tests
