@@ -21,6 +21,10 @@ struct Signal {
     std::vector<uint64_t> times;
     std::vector<uint64_t> values;
     std::vector<uint64_t> unknownMask;
+
+    bool valueAt(uint64_t t, uint64_t& value, uint64_t& mask) const;
+    std::vector<Change> rangeChanges(uint64_t t1, uint64_t t2) const;
+    bool nextChange(uint64_t t, Change& out) const;
 };
 
 struct Scope {
@@ -44,6 +48,12 @@ public:
     int skippedWide = 0;
     int ignoredReal = 0;
     int unknownIdChanges = 0;
+
+    Signal* getSignal(const std::string& path) const;
+    std::vector<std::string> findSignals(const std::string& text) const;
+    uint64_t countChanges() const;
 };
+
+std::string valueToString(uint64_t value, uint64_t mask, int width);
 
 }  // namespace wavedebug
