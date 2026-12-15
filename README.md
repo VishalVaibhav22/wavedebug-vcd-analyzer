@@ -64,6 +64,50 @@ memory (estimate): 3072 bytes
 quit
 ```
 
+## Viewer (Qt)
+
+There is also a small window to look at a waveform. On the left is the scope hierarchy as a tree. Each signal has a checkbox. A checked signal gets a row in the timeline on the right. Single bit signals are drawn as high and low lines. Wider signals are drawn as boxes with the value inside when it fits. Unknown values are red.
+
+To zoom, drag with the left mouse button across the timeline and let go. The toolbar also has Zoom in, Zoom out and Reset view buttons, and Open to load another file. The status bar shows the visible time range and how many signals are selected.
+
+Install Qt, then build as usual:
+
+```bash
+sudo apt install qt6-base-dev
+cmake -S . -B build
+cmake --build build
+./build/wavedebug_gui examples/sample.vcd
+```
+
+The viewer can also save a picture of itself and exit. It checks the first few signals in the file and can zoom to a time range first:
+
+```bash
+QT_QPA_PLATFORM=offscreen ./build/wavedebug_gui examples/sample.vcd --screenshot docs/viewer_full.png
+QT_QPA_PLATFORM=offscreen ./build/wavedebug_gui examples/sample.vcd --range 20 100 --screenshot docs/viewer_zoomed.png
+```
+
+The viewer is optional. The engine, the CLI, the tests and the benchmark do not need Qt. If Qt is not installed, CMake skips the viewer. You can also skip it yourself:
+
+```bash
+cmake -S . -B build -DBUILD_GUI=OFF
+```
+
+When the view changes, each row only reads the changes inside the visible time range. It uses the same range query as the `range` command in the CLI, plus one value at time query for the value at the left edge. When many changes fall on the same pixel column, the viewer draws one filled bar there, so a zoomed out view of a big trace stays quick.
+
+![Full view](docs/viewer_full.png)
+
+The whole sample trace, with the counter, the clock and the reset.
+
+![Zoomed view](docs/viewer_zoomed.png)
+
+The same trace zoomed in, where the counter values can be read.
+
+Limitations of the viewer:
+
+- Values are shown in binary only.
+- There are no cursors and no signal search.
+- Signals wider than 64 bits are not loaded, so they are not shown.
+
 ## How the data is stored
 
 The file is read once. Each signal keeps three arrays of the same length: `times`, `values` and `unknownMask`. The times come out of the file in order, so `times` is already sorted. A change is only stored when the value really changes.
