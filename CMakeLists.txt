@@ -45,6 +45,7 @@ add_executable(wavedebug_tests
     tests/test_values.cpp
     tests/test_queries.cpp
     tests/test_sample.cpp
+    tests/test_edge_cases.cpp
 )
 target_link_libraries(wavedebug_tests PRIVATE wavedebug GTest::gtest_main)
 target_compile_definitions(wavedebug_tests PRIVATE SOURCE_DIR="${PROJECT_SOURCE_DIR}")
